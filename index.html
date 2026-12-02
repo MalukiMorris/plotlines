@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plotlines – a blog</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Literata:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+:root{--bg:#F2F4F1;--surface:#FFFFFF;--ink:#14211D;--muted:#5B6B65;--line:#CBD3CD;--accent:#176044;--accent-ink:#FFFFFF;--tint:#E5EFE9;color-scheme:light;
+--head:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;--body:"Literata",Georgia,"Times New Roman",serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101815;--surface:#17211D;--ink:#E8EFEA;--muted:#9AABA3;--line:#2B3A34;--accent:#78B99A;--accent-ink:#0C1511;--tint:#1D352A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101815;--surface:#17211D;--ink:#E8EFEA;--muted:#9AABA3;--line:#2B3A34;--accent:#78B99A;--accent-ink:#0C1511;--tint:#1D352A;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.7 var(--body)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{width:100%;margin:0;padding:0 clamp(20px,4vw,56px)}
+main.wrap{padding-bottom:48px}
+header.top{border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:14px;padding-bottom:14px}
+.brand{display:inline-flex;align-items:center;gap:10px;font:800 24px/1 var(--head);text-decoration:none;letter-spacing:-.035em;white-space:nowrap}.brand-mark{width:34px;height:34px;display:block;flex:none}.brand-plot{color:#14583D}.brand-lines{color:#D99A16}
+nav{display:flex;gap:8px;align-items:center}
+button,.btn{font:600 15px/1 var(--head);padding:11px 16px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-block}
+button.primary,.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+button.danger{color:#B3261E;border-color:#B3261E;background:transparent}
+.hero{position:relative;padding:44px 0 28px;overflow:hidden}
+.hero svg{position:absolute;right:clamp(0px,4vw,60px);top:14px;width:380px;max-width:60%;color:var(--accent);opacity:.35;pointer-events:none}
+.hero h1{position:relative;font:800 clamp(40px,8vw,76px)/1 var(--head);letter-spacing:-.035em;margin:0 0 16px;max-width:14ch}
+.hero p{position:relative;color:var(--muted);max-width:46ch;margin:0}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 16px}
+.tools input[type=search]{flex:1 1 220px}
+input,textarea,select{font:inherit;font-size:16px;width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:600 14px/1 var(--head);padding:8px 12px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--tint);color:var(--ink);border-color:var(--accent)}
+.post-row{display:block;text-decoration:none;padding:26px 0;border-top:1px solid var(--line)}
+.post-row:first-child{border-top:2px solid var(--ink)}
+.post-row h2{font:700 clamp(24px,4vw,32px)/1.15 var(--head);letter-spacing:-.02em;margin:0 0 8px}
+.post-row:hover h2{color:var(--accent)}
+.post-row p{margin:0 0 10px;color:var(--muted);max-width:70ch}
+#list{margin-top:24px}
+.meta{font:500 14px/1.4 var(--head);color:var(--muted)}
+.empty{padding:40px 0;color:var(--muted)}
+article h1{font:800 clamp(34px,6vw,54px)/1.05 var(--head);letter-spacing:-.03em;margin:36px 0 12px}
+article .meta{margin-bottom:28px}
+.prose{max-width:66ch}
+.prose h2{font:700 26px/1.2 var(--head);margin:1.8em 0 .5em;letter-spacing:-.015em}
+.prose h3{font:700 20px/1.3 var(--head);margin:1.5em 0 .4em}
+.prose blockquote{margin:1.2em 0;padding:2px 0 2px 18px;border-left:4px solid var(--accent);color:var(--muted);font-style:italic}
+.prose ul{padding-left:1.3em}
+.actions{display:flex;gap:10px;margin:32px 0 60px;flex-wrap:wrap}
+form.editor{display:grid;gap:16px;padding:28px 0 48px;max-width:920px}
+form.editor label{display:grid;gap:6px;font:600 15px/1.3 var(--head)}
+form.editor small{font:400 14px var(--body);color:var(--muted)}
+textarea{min-height:340px;resize:vertical;line-height:1.6}
+footer{border-top:1px solid var(--line);padding:20px 0 28px;color:var(--muted);font:500 14px/1.5 var(--head)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:10px 32px}
+footer .wrap>a:last-child{margin-left:auto}
+.flinks{display:flex;flex-wrap:wrap;gap:6px 18px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--ink);text-decoration:underline}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:6px;font:600 15px var(--head);z-index:20}
+.sr{position:absolute;left:-9999px}
+.share .lk{position:relative;display:inline-flex;align-items:center;gap:8px;padding:8px 14px}
+.lk svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.lk.on{color:#F91880;border-color:#F91880}.lk.on svg{fill:#F91880;stroke:#F91880}
+@media (prefers-reduced-motion:no-preference){
+.lk.pop svg{animation:hpop .5s cubic-bezier(.17,.89,.32,1.49)}
+.lk.pop::before{content:"";position:absolute;left:24px;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;border:2px solid #F91880;animation:hring .45s ease-out forwards;pointer-events:none}
+.lk.pop::after{content:"";position:absolute;left:24px;top:50%;width:5px;height:5px;margin:-2px 0 0 -2px;border-radius:50%;pointer-events:none;box-shadow:0 -19px 0 #F91880,13px -13px 0 #FF7A00,19px 0 0 #F91880,13px 13px 0 #FF7A00,0 19px 0 #F91880,-13px 13px 0 #FF7A00,-19px 0 0 #F91880,-13px -13px 0 #FF7A00;animation:hburst .5s ease-out forwards}
+@keyframes hpop{0%{transform:scale(.2)}55%{transform:scale(1.4)}100%{transform:scale(1)}}
+@keyframes hring{from{transform:scale(.3);opacity:1}to{transform:scale(1.9);opacity:0}}
+@keyframes hburst{0%{transform:scale(.3);opacity:1}100%{transform:scale(1.15);opacity:0}}}
+.cm{max-width:66ch;margin-top:32px}.cm h2{font:700 22px var(--head);margin:0 0 8px}.cm .c{padding:12px 0;border-top:1px solid var(--line)}.cm p{margin:4px 0}.cm button{padding:7px 11px;font-size:14px}
+.map{width:100%;height:320px;border:0;border-radius:6px;margin:1em 0}
+.gl dt{font:700 18px var(--head);margin-top:1em}.gl dd{margin:2px 0 0}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--accent);z-index:30}
+.cover{width:100%;max-height:420px;object-fit:cover;border-radius:6px;margin:0 0 28px;display:block}
+.share{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:32px 0 0;font:600 15px var(--head);color:var(--muted)}
+.share button{padding:8px 12px}
+.rel{margin-top:32px}.rel h2{font:700 22px var(--head);margin:0 0 8px}.rel a{display:block;padding:8px 0;border-top:1px solid var(--line);font:600 17px var(--head);text-decoration:none}.rel a:hover{color:var(--accent)}
+.nl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:40px 0 0;padding:20px 0;border-top:2px solid var(--ink)}
+.nl strong{font:700 20px var(--head);flex:1 1 220px}.nl input{flex:1 1 240px;width:auto}
+[hidden]{display:none!important}
+.tgl{display:inline-flex;align-items:center;gap:2px;padding:4px}
+.tgl svg{width:18px;height:18px;padding:5px;box-sizing:content-box;border-radius:50%;opacity:.5}
+.tgl[data-mode="light"] .sun,.tgl[data-mode="dark"] .moon{background:var(--accent);color:var(--accent-ink);opacity:1}
+@media (prefers-reduced-motion:no-preference){.toast{animation:in .2s ease-out}@keyframes in{from{opacity:0;transform:translate(-50%,8px)}}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js"></script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2040%2040%22%3E%3Cpath%20d=%22M20%203.5%2035%209v11.2c0%208.2-5.6%2013.2-15%2017.3C10.6%2033.4%205%2028.4%205%2020.2V9L20%203.5Z%22%20fill=%22%23fff%22%20stroke=%22%2314583D%22%20stroke-width=%223%22%20stroke-linejoin=%22round%22/%3E%3Cpath%20d=%22M10%2015.5%2029.5%209M10%2023l19.5-6.8M13%2029.5l16.5-5.8M17%2012v19M25%209.2v19.3%22%20fill=%22none%22%20stroke=%22%2314583D%22%20stroke-width=%221.8%22%20stroke-linecap=%22round%22/%3E%3Cpath%20d=%22M20%2011.2c-3.2%200-5.7%202.5-5.7%205.6%200%204.2%205.7%209.5%205.7%209.5s5.7-5.3%205.7-9.5c0-3.1-2.5-5.6-5.7-5.6Z%22%20fill=%22%23D99A16%22%20stroke=%22%23fff%22%20stroke-width=%221.4%22/%3E%3Ccircle%20cx=%2220%22%20cy=%2216.8%22%20r=%222%22%20fill=%22%23fff%22/%3E%3C/svg%3E">
+<link rel="alternate" type="application/rss+xml" title="Plotlines" href="/feed.xml">
+<style>.prose img{max-width:100%;height:auto;border-radius:8px}.tbar{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.tbar button{padding:6px 12px;border:1px solid var(--line,#ccc);border-radius:6px;background:transparent;color:inherit;font:600 14px var(--body,inherit);cursor:pointer}.tbar .on{background:#14583D;color:#fff}#pv{border:1px solid var(--line,#ccc);border-radius:8px;padding:8px 18px;min-height:200px}</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#home" aria-label="Plotlines home">
+    <svg class="brand-mark" viewBox="0 0 40 40" role="img" aria-label="Plotlines land survey mark" xmlns="http://www.w3.org/2000/svg">
+      <path d="M20 3.5 35 9v11.2c0 8.2-5.6 13.2-15 17.3C10.6 33.4 5 28.4 5 20.2V9L20 3.5Z" fill="none" stroke="#14583D" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M10 15.5 29.5 9M10 23l19.5-6.8M13 29.5l16.5-5.8M17 12v19M25 9.2v19.3" fill="none" stroke="#14583D" stroke-width="1.35" stroke-linecap="round"/>
+      <path d="M20 11.2c-3.2 0-5.7 2.5-5.7 5.6 0 4.2 5.7 9.5 5.7 9.5s5.7-5.3 5.7-9.5c0-3.1-2.5-5.6-5.7-5.6Z" fill="#D99A16" stroke="#fff" stroke-width="1.2"/>
+      <circle cx="20" cy="16.8" r="1.8" fill="#fff"/>
+    </svg>
+    <span><span class="brand-plot">Plot</span><span class="brand-lines">lines</span></span>
+  </a>
+  <nav>
+    <button id="theme" class="tgl" type="button" aria-label="Switch between light and dark mode"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    <a class="btn primary" id="wbtn" href="#write" hidden>Write a post</a>
+  </nav>
+</div></header>
+<div id="bar"></div>
+<main class="wrap" id="app"></main>
+<footer><div class="wrap"><span>© 2026 Plotlines</span><span class="flinks"><a href="#about">About</a><a href="#projects">Projects</a><a href="#glossary">Glossary</a><a href="#contact">Contact me</a><a href="#privacy">Privacy policy</a><a href="#terms">Terms and conditions</a><a id="pw" href="#password" hidden>Change password</a><a id="lg" href="#login">Owner login</a><a href="https://x.com/malukii_" target="_blank" rel="noopener">X: @malukii_</a></span><a href="#" onclick="window.scrollTo(0,0);return false">Back to top</a></div></footer>
+
+<script>
+(function(){
+var SUPABASE_URL="https://lkhixiubpxjyecnltkjx.supabase.co",SUPABASE_KEY="sb_publishable_npEHUPleZ1GebbSNidRp6w_FfqT6-Sk";
+var app=document.getElementById("app"),posts=[],user=null;
+var sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+function refresh(){return sb.from("posts").select("*").order("date",{ascending:false}).then(function(r){if(r.error){toast("Could not load posts");return}posts=r.data.map(function(p){p.tags=p.tags||[];return p})})}
+function authUI(){document.getElementById("wbtn").hidden=!user;document.getElementById("pw").hidden=!user;var l=document.getElementById("lg");l.textContent=user?"Log out":"Owner login";l.href=user?"#logout":"#login"}
+function mk(){var a=2+Math.floor(Math.random()*8),b=2+Math.floor(Math.random()*8);return{q:"What is "+a+" + "+b+"?",a:a+b}}
+function wait(){try{return Date.now()-(+localStorage.getItem("lc")||0)<30000}catch(e){return false}}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function inline(s){return esc(s).replace(/!\[([^\]]*)\]\((https:\/\/[^\s)]+)\)/g,'<img src="$2" alt="$1" loading="lazy">').replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>').replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/\*(.+?)\*/g,"<em>$1</em>")}
+function md(t){
+  var out=[],list=false;
+  String(t).split("\n").forEach(function(l){
+    var m;
+    if(/^\s*-\s+/.test(l)){if(!list){out.push("<ul>");list=true}out.push("<li>"+inline(l.replace(/^\s*-\s+/,""))+"</li>");return}
+    if(list){out.push("</ul>");list=false}
+    if((m=l.match(/^!map\((-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)\)\s*$/))){var la=+m[1],ln=+m[2];out.push('<iframe class="map" loading="lazy" title="Map" src="https://www.openstreetmap.org/export/embed.html?bbox='+(ln-.01)+','+(la-.006)+','+(ln+.01)+','+(la+.006)+'&layer=mapnik&marker='+la+','+ln+'"></iframe>')}
+    else if((m=l.match(/^###\s+(.*)/)))out.push("<h3>"+inline(m[1])+"</h3>");
+    else if((m=l.match(/^##\s+(.*)/)))out.push("<h2>"+inline(m[1])+"</h2>");
+    else if((m=l.match(/^>\s?(.*)/)))out.push("<blockquote>"+inline(m[1])+"</blockquote>");
+    else if(l.trim())out.push("<p>"+inline(l)+"</p>");
+  });
+  if(list)out.push("</ul>");
+  return out.join("");
+}
+function plain(t){return t.replace(/[#>*\-]/g,"").replace(/\s+/g," ").trim()}
+function fmt(d){try{return new Date(d+"T00:00:00").toLocaleDateString("en-GB",{day:"numeric",month:"long",year:"numeric"})}catch(e){return d}}
+function mins(t){return Math.max(1,Math.round(t.split(/\s+/).length/200))}
+function toast(m){var t=document.createElement("div");t.className="toast";t.setAttribute("role","status");t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},2200)}
+var filter="",tag="",shown=8;
+function home(){
+  var all={};posts.forEach(function(p){(p.tags||[]).forEach(function(x){all[x]=1})});
+  var list=posts.slice().sort(function(a,b){return b.date<a.date?-1:1}).filter(function(p){
+    var q=filter.toLowerCase();
+    return (!tag||(p.tags||[]).indexOf(tag)>-1)&&(!q||(p.title+" "+p.body).toLowerCase().indexOf(q)>-1)});var total=list.length;list=list.slice(0,shown);
+  app.innerHTML='<section class="hero">'+
+   '<svg viewBox="0 0 200 160" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 120 L48 40 L120 24 L172 70 L150 134 Z"/><path d="M48 40 L90 88 L172 70 M90 88 L150 134"/><circle cx="20" cy="120" r="5" fill="currentColor"/><circle cx="48" cy="40" r="5" fill="currentColor"/><circle cx="120" cy="24" r="5" fill="currentColor"/><circle cx="172" cy="70" r="5" fill="currentColor"/><circle cx="150" cy="134" r="5" fill="currentColor"/></svg>'+
+   '<h1>Notes from the ground up</h1><p>Insights on land administration, geographic information systems (GIS), surveying, cadastral systems and geospatial technologies.</p></section>'+
+   '<div class="tools"><label class="sr" for="q">Search posts</label><input id="q" type="search" placeholder="Search posts" value="'+esc(filter)+'">'+
+   '</div>'+
+   '<div class="tags" role="group" aria-label="Filter by tag">'+Object.keys(all).sort().map(function(x){return '<button type="button" class="chip" data-tag="'+esc(x)+'" aria-pressed="'+(tag===x)+'">'+esc(x)+'</button>'}).join("")+'</div>'+
+   '<div id="list">'+(list.length?list.map(function(p){return '<a class="post-row" href="#post-'+esc(p.id)+'"><h2>'+esc(p.title)+'</h2><p>'+esc(plain(p.body).slice(0,150))+'…</p><span class="meta">'+fmt(p.date)+' · '+mins(p.body)+' min read'+((p.tags||[]).length?' · '+esc(p.tags.join(", ")):'')+(p.published===false?' · Draft':'')+'</span></a>'}).join(""):'<div class="empty">No posts match. Clear the search or <a href="#write">write a new post</a>.</div>')+'</div>'+(total>shown?'<p><button type="button" id="more">Show more posts</button></p>':'')+nlHTML;
+  bindNL();var mb=document.getElementById("more");if(mb)mb.onclick=function(){shown+=8;home()};
+  var q=document.getElementById("q");
+  q.addEventListener("input",function(){filter=q.value;var pos=q.selectionStart;home();var n=document.getElementById("q");n.focus();n.setSelectionRange(pos,pos)});
+  app.querySelectorAll(".chip").forEach(function(b){b.onclick=function(){tag=tag===b.dataset.tag?"":b.dataset.tag;home()}});
+}
+function setMeta(title,desc){[["name","description",desc],["property","og:title",title],["property","og:description",desc]].forEach(function(a){var m=document.querySelector("meta["+a[0]+'="'+a[1]+'"]');if(!m){m=document.createElement("meta");m.setAttribute(a[0],a[1]);document.head.appendChild(m)}m.content=a[2]})}
+function cover(p){return /^https:\/\//.test(p.cover||"")?'<img class="cover" src="'+esc(p.cover)+'" alt="">':''}
+function extras(p){
+  var u=encodeURIComponent(location.href.split("#")[0]+"#post-"+p.id),t=encodeURIComponent(p.title);
+  var rel=posts.filter(function(x){return x.id!==p.id&&x.published!==false&&(x.tags||[]).some(function(g){return(p.tags||[]).indexOf(g)>-1})}).slice(0,3);
+  setTimeout(function(){var c=document.getElementById("cp");if(c)c.onclick=function(){try{navigator.clipboard.writeText(location.href);toast("Link copied")}catch(e){toast("Copy failed")}}},0);
+  return '<div class="share"><span>Share</span><a href="https://x.com/intent/tweet?text='+t+'&url='+u+'" target="_blank" rel="noopener">X</a><a href="https://wa.me/?text='+t+'%20'+u+'" target="_blank" rel="noopener">WhatsApp</a><button type="button" id="cp">Copy link</button></div>'+(rel.length?'<div class="rel"><h2>Keep reading</h2>'+rel.map(function(x){return '<a href="#post-'+esc(x.id)+'">'+esc(x.title)+'</a>'}).join("")+'</div>':'');
+}
+var nlHTML='<form class="nl" id="nl"><strong>Get new posts by email</strong><label class="sr" for="nle">Your email</label><input id="nle" type="email" required placeholder="Your email"><button class="primary" type="submit">Subscribe</button></form>';
+function bindNL(){var f=document.getElementById("nl");if(!f)return;f.onsubmit=function(e){e.preventDefault();var em=document.getElementById("nle").value.trim();if(!SHEET_URL){toast("Subscribing is not set up yet");return}fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({type:"subscribe",email:em})}).then(function(){toast("Subscribed. Thank you!");f.reset()}).catch(function(){toast("Could not subscribe. Try again later.")})}}
+function tk(){try{var t=localStorage.getItem("tok");if(!t){t=crypto.randomUUID();localStorage.setItem("tok",t)}return t}catch(e){return null}}
+function mine(id){try{return JSON.parse(localStorage.getItem("mc")||"[]").indexOf(id)>-1}catch(e){return false}}
+function remember(id){try{var a=JSON.parse(localStorage.getItem("mc")||"[]");a.push(id);localStorage.setItem("mc",JSON.stringify(a))}catch(e){}}
+function social(p){
+  var box=document.getElementById("soc");if(!box)return;
+  try{if(!sessionStorage.getItem("v-"+p.id)){sessionStorage.setItem("v-"+p.id,1);sb.from("hits").insert({post_id:p.id,kind:"view"}).then(function(){})}}catch(e){}
+  var q=function(k){return sb.from("hits").select("id",{count:"exact",head:true}).eq("post_id",p.id).eq("kind",k)};
+  Promise.all([q("like"),user?q("view"):Promise.resolve({count:null}),sb.from("comments").select("id,post_id,name,body,approved,created_at").eq("post_id",p.id).order("created_at")]).then(function(r){
+    var liked=false;try{liked=!!localStorage.getItem("l-"+p.id)}catch(e){}
+    var cs=r[2].data||[],n=r[0].count||0;
+    box.innerHTML='<div class="share"><button id="lk" class="lk'+(liked?' on':'')+'" type="button" aria-label="Like this post"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg><span id="lkn">'+n+'</span></button>'+(user?'<span>'+(r[1].count||0)+' views</span>':'')+'</div><div class="cm"><h2>Comments</h2>'+(cs.length?cs.map(function(c){return '<div class="c"><strong>'+esc(c.name)+'</strong>'+'<p>'+esc(c.body)+'</p>'+(user||mine(c.id)?'<span>'+'<button class="danger" data-dl="'+c.id+'" type="button">Delete</button></span>':'')+'</div>'}).join(""):'<p class="meta">No comments yet.</p>')+'<form id="cmf" class="editor" style="padding:12px 0 0"><label>Name<input id="cmn" required maxlength="80"></label><label>Quick check: <span id="cq"></span><input id="ca" required inputmode="numeric" autocomplete="off"></label><label>Comment<textarea id="cmb" required maxlength="1000" style="min-height:110px"></textarea></label><div><button class="primary" type="submit">Post comment</button></div></form></div>';
+    var qz=mk();document.getElementById("cq").textContent=qz.q;
+    var lb=document.getElementById("lk"),cnt=document.getElementById("lkn");
+    lb.onclick=function(){
+      if(liked){liked=false;n=Math.max(0,n-1);lb.classList.remove("on","pop");cnt.textContent=n;try{localStorage.removeItem("l-"+p.id)}catch(e){}
+        sb.rpc("unlike",{p_post:p.id,p_token:tk()}).then(function(x){if(x.error)toast("Could not undo like")});return}
+      liked=true;n++;lb.classList.remove("pop");void lb.offsetWidth;lb.classList.add("on","pop");cnt.textContent=n;try{localStorage.setItem("l-"+p.id,1)}catch(e){}
+      sb.from("hits").insert({post_id:p.id,kind:"like",token:tk()}).then(function(x){if(x.error){liked=false;n--;lb.classList.remove("on","pop");cnt.textContent=n;try{localStorage.removeItem("l-"+p.id)}catch(e){}toast("Could not like")}})};
+    document.getElementById("cmf").onsubmit=function(e){e.preventDefault();if(document.getElementById("ca").value.trim()!==String(qz.a)){toast("The check answer is not right.");return}if(wait()){toast("Please wait 30 seconds between comments.");return}var cid=crypto.randomUUID();sb.from("comments").insert({id:cid,token:tk(),post_id:p.id,name:document.getElementById("cmn").value.trim(),body:document.getElementById("cmb").value.trim(),approved:true}).then(function(x){if(x.error){toast("Could not post comment");return}remember(cid);try{localStorage.setItem("lc",Date.now())}catch(x){}toast("Comment posted.");e.target.reset();social(p)})};
+    box.querySelectorAll("[data-dl]").forEach(function(b){b.onclick=function(){if(!confirm("Delete this comment?"))return;var req=user?sb.from("comments").delete().eq("id",b.dataset.dl):sb.rpc("delete_comment",{p_id:b.dataset.dl,p_token:tk()});req.then(function(x){if(x.error)toast("Could not delete comment");social(p)})}});
+  })}
+function view(id){
+  var p=posts.filter(function(x){return x.id===id})[0];
+  if(!p){app.innerHTML='<div class="empty">Post not found. <a href="#home">Back to all posts</a></div>';return}
+  app.innerHTML='<article><a href="#home" class="meta">← All posts</a><h1>'+esc(p.title)+'</h1><div class="meta">'+fmt(p.date)+' · '+mins(p.body)+' min read'+((p.tags||[]).length?' · '+esc(p.tags.join(", ")):'')+'</div>'+cover(p)+'<div class="prose">'+md(p.body)+'</div>'+extras(p)+'<div class="actions"><button class="btn" id="cp" type="button">Copy share link</button></div><div id="soc"></div>'+
+   (user?'<div class="actions"><a class="btn" href="#edit-'+esc(p.id)+'">Edit post</a><button class="danger" id="del" type="button">Delete post</button></div>':'')+'</article>';
+  social(p);document.getElementById("cp").onclick=function(){var u=location.origin+"/p/"+p.id;(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){toast("Link copied")},function(){prompt("Copy this link:",u)})};var dl=document.getElementById("del");if(dl)dl.onclick=function(){if(confirm("Delete “"+p.title+"”? This cannot be undone.")){sb.from("posts").delete().eq("id",p.id).then(function(r){if(r.error){toast("Could not delete post");return}refresh().then(function(){toast("Post deleted");location.hash="home"})})}};
+  document.title=p.title+" – Plotlines";setMeta(p.title,plain(p.body).slice(0,155));
+}
+function editor(id){
+  var p=posts.filter(function(x){return x.id===id})[0]||{title:"",tags:[],body:"",cover:"",published:true,date:new Date().toISOString().slice(0,10)};
+  app.innerHTML='<form class="editor" id="f"><h1 style="font:800 40px/1.1 var(--head);margin:28px 0 0">'+(id?"Edit post":"New post")+'</h1>'+
+   '<label>Title<input id="t" required maxlength="120" value="'+esc(p.title)+'"></label>'+
+   '<label>Tags<input id="g" value="'+esc((p.tags||[]).join(", "))+'"><small>Separate with commas.</small></label>'+
+   '<label>Date<input id="d" type="date" value="'+esc(p.date)+'"></label>'+'<label>Cover image (optional)<input id="cv" type="url" placeholder="Paste an image link (https://...)" value="'+esc(p.cover||"")+'"><small>Or upload one from your device:</small><input id="cu" type="file" accept="image/png,image/jpeg,image/webp,image/gif"><small id="cs"></small></label>'+'<label>Status<select id="st"><option value="1"'+(p.published===false?'':' selected')+'>Published</option><option value="0"'+(p.published===false?' selected':'')+'>Draft (only you can see it)</option></select></label>'+
+   '<div><div class="tbar" role="toolbar" aria-label="Formatting"><button type="button" data-t="b" aria-label="Bold"><b>B</b></button><button type="button" data-t="i" aria-label="Italic"><i>I</i></button><button type="button" data-t="h" aria-label="Heading">H2</button><button type="button" data-t="l">Link</button><button type="button" data-t="m">Image</button><span style="flex:1"></span><button type="button" id="tw" class="on">Write</button><button type="button" id="tp">Preview</button></div><input id="bi" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden><small id="bs"></small>'+
+   '<label>Body<textarea id="b" required>'+esc(p.body)+'</textarea></label><div id="pv" class="prose" hidden></div><small>Use ## for headings, !map(lat,lng) for a map, **bold**, *italic*, [text](https://link), ![description](https://image), - for lists and &gt; for quotes.</small></div>'+
+   '<div class="actions" style="margin:0"><button class="primary" type="submit">Save post</button><a class="btn" href="#home">Cancel</a></div></form>';
+  document.getElementById("cu").onchange=function(){var f=this.files[0],st=document.getElementById("cs");if(!f)return;
+    var ext={"image/jpeg":"jpg","image/png":"png","image/webp":"webp","image/gif":"gif"}[f.type];
+    if(!ext){st.textContent="Choose a JPG, PNG, WebP or GIF image.";return}
+    if(f.size>3*1024*1024){st.textContent="That image is over 3 MB. Choose a smaller one.";return}
+    st.textContent="Uploading…";
+    var path=Date.now().toString(36)+Math.random().toString(36).slice(2,8)+"."+ext;
+    sb.storage.from("covers").upload(path,f,{contentType:f.type}).then(function(r){if(r.error){st.textContent="Upload failed: "+r.error.message;return}document.getElementById("cv").value=sb.storage.from("covers").getPublicUrl(path).data.publicUrl;st.textContent="Uploaded. Save the post to use it."})};
+  var ta=document.getElementById("b"),pv=document.getElementById("pv"),tbar=document.querySelector(".tbar");
+  function ins(a,z,ph){var s0=ta.selectionStart,e0=ta.selectionEnd,v=ta.value,sel=v.slice(s0,e0)||ph;ta.value=v.slice(0,s0)+a+sel+z+v.slice(e0);ta.focus();ta.selectionStart=s0+a.length;ta.selectionEnd=s0+a.length+sel.length}
+  tbar.onclick=function(ev){var t=ev.target.closest("button[data-t]");if(!t)return;var k=t.dataset.t;
+    if(k==="b")ins("**","**","bold text");else if(k==="i")ins("*","*","italic text");
+    else if(k==="h"){var ls=ta.value.lastIndexOf("\n",ta.selectionStart-1)+1;ta.value=ta.value.slice(0,ls)+"## "+ta.value.slice(ls);ta.focus()}
+    else if(k==="l"){var u=prompt("Link address (starts with https://)");if(u&&/^https?:\/\//.test(u))ins("[","]("+u+")","link text");else if(u)toast("The link must start with https://")}
+    else document.getElementById("bi").click()};
+  document.getElementById("bi").onchange=function(){var f=this.files[0],st=document.getElementById("bs");if(!f)return;
+    var ext={"image/jpeg":"jpg","image/png":"png","image/webp":"webp","image/gif":"gif"}[f.type];
+    if(!ext){st.textContent="Choose a JPG, PNG, WebP or GIF image.";return}
+    if(f.size>3*1024*1024){st.textContent="That image is over 3 MB. Choose a smaller one.";return}
+    var alt=prompt("Describe the image for people who cannot see it:","")||"";st.textContent="Uploading…";
+    var path=Date.now().toString(36)+Math.random().toString(36).slice(2,8)+"."+ext;
+    sb.storage.from("covers").upload(path,f,{contentType:f.type}).then(function(r){if(r.error){st.textContent="Upload failed: "+r.error.message;return}
+      ins("\n![","]("+sb.storage.from("covers").getPublicUrl(path).data.publicUrl+")\n",alt.replace(/[\[\]]/g,""));st.textContent="Image added."})};
+  function tab(p){ta.parentNode.hidden=p;pv.hidden=!p;document.getElementById("tw").classList.toggle("on",!p);document.getElementById("tp").classList.toggle("on",p);Array.prototype.forEach.call(tbar.querySelectorAll("[data-t]"),function(b){b.hidden=p});if(p)pv.innerHTML=md(ta.value)||"<p>Nothing to preview yet.</p>"}
+  document.getElementById("tw").onclick=function(){tab(false)};document.getElementById("tp").onclick=function(){tab(true)};
+  document.getElementById("f").onsubmit=function(e){e.preventDefault();
+    var o={id:p.id||("p-"+Date.now().toString(36)),title:document.getElementById("t").value.trim(),
+      tags:document.getElementById("g").value.split(",").map(function(s){return s.trim().toLowerCase()}).filter(Boolean),
+      date:document.getElementById("d").value||p.date,body:document.getElementById("b").value,cover:document.getElementById("cv").value.trim()||null,published:document.getElementById("st").value==="1"};
+    sb.from("posts").upsert(o).then(function(r){if(r.error){toast("Could not save: "+r.error.message);return}refresh().then(function(){toast(id?"Changes saved":"Published");location.hash="post-"+o.id})})};
+}
+function login(){
+  app.innerHTML='<form class="editor" id="lf"><h1 style="font:800 40px/1.1 var(--head);margin:28px 0 0">Owner login</h1><label>Email<input id="le" type="email" required autocomplete="username"></label><label>Password<input id="lp" type="password" required autocomplete="current-password"></label><div class="actions" style="margin:0"><button class="primary" type="submit">Log in</button></div></form>';
+  document.getElementById("lf").onsubmit=function(e){e.preventDefault();sb.auth.signInWithPassword({email:document.getElementById("le").value,password:document.getElementById("lp").value}).then(function(r){if(r.error){toast("Login failed: "+r.error.message);return}user=r.data.user;authUI();location.hash="home"})};
+}
+function pwpage(){
+  app.innerHTML='<form class="editor" id="pf"><h1 style="font:800 40px/1.1 var(--head);margin:28px 0 0">Change password</h1><label>New password<input id="p1" type="password" required minlength="8" autocomplete="new-password"><small>At least 8 characters.</small></label><label>Confirm new password<input id="p2" type="password" required minlength="8" autocomplete="new-password"></label><div class="actions" style="margin:0"><button class="primary" type="submit">Update password</button><a class="btn" href="#home">Cancel</a></div></form>';
+  document.getElementById("pf").onsubmit=function(e){e.preventDefault();var a=document.getElementById("p1").value;if(a!==document.getElementById("p2").value){toast("The two passwords do not match");return}
+    sb.auth.updateUser({password:a}).then(function(r){if(r.error){toast("Could not change password: "+r.error.message);return}toast("Password changed");location.hash="home"})};
+}
+var SHEET_URL="https://script.google.com/macros/s/AKfycbxSHvU8cw66Cq-9_HWGcCByPqgVz2ui8jQrsjKWKEQwKuzladPs-YcUYieKlqCOyWDUYA/exec";
+var EMAIL='morrismalukiinfo@gmail.com';
+function page(k){
+  var P={
+  glossary:['Glossary','<p>Plain-language meanings of common land terms.</p><dl class="gl"><dt>Beacon</dt><dd>A physical marker placed at a corner of a parcel to show where the boundary runs.</dd><dt>Cadastre</dt><dd>The official record of land parcels, their boundaries and who holds rights in them.</dd><dt>Title deed</dt><dd>The document that shows who is registered as the owner of a parcel.</dd><dt>Freehold and leasehold</dt><dd>Freehold means owning land outright. Leasehold means holding it for a set period under a lease.</dd><dt>Caveat</dt><dd>A notice on the register that warns others someone claims an interest in the land.</dd><dt>Encumbrance</dt><dd>A claim on the land, such as a loan secured on it, that affects what the owner can do.</dd><dt>Easement</dt><dd>A right to use part of another person\u2019s land, such as a path or a water line.</dd><dt>Land register</dt><dd>The record kept by the land office of ownership and charges on each parcel.</dd></dl>'],
+  projects:['Projects','<p>My final-year project looks at how digitising land registries can make land transactions in Kenya faster and easier to follow.</p><p>I will share updates, findings and documents here as the work moves forward. Have a question or a useful source? Send it through the <a href="#contact">contact page</a>.</p>'],
+  about:['About','<p>Hi, I\u2019m Morris Maluki, a Land Administration student at the Technical University of Kenya in Nairobi.</p><p>Plotlines is where I write about land, surveying and the records that hold them together: what I\u2019m learning, what I notice in the field, and how land systems can work better.</p><p>Want to say hello or suggest a topic? Visit the <a href="#contact">contact page</a>.</p>'],
+  contact:['Contact me','<p>Questions, corrections or ideas for a post? Send me a message.</p><p><a href="mailto:'+EMAIL+'"><strong>'+EMAIL+'</strong></a></p><p>Or find me on X: <a href="https://x.com/malukii_" target="_blank" rel="noopener">@malukii_</a></p><form class="editor" id="cf" style="padding:8px 0 0"><label>Your name<input id="cn" required></label><label>Your email<input id="ce" type="email" required><small>So I can reply to you.</small></label><label class="sr" aria-hidden="true">Leave this empty<input id="ch" tabindex="-1" autocomplete="off"></label><label>Quick check: <span id="xq"></span><input id="xa" required inputmode="numeric" autocomplete="off"></label><label>Message<textarea id="cm" required style="min-height:160px"></textarea></label><div><button class="primary" type="submit">Send message</button></div></form>'],
+  privacy:['Privacy policy','<p>Last updated 1 December 2026.</p><h2>What this site stores</h2><p>Visitors do not need an account, and this site does not ask for your name, email or any other personal details. Posts are stored in a database provided by Supabase and are public. Only the site owner can log in to write, edit or delete them.</p><h2>Third parties</h2><p>Fonts load from Google Fonts, so Google may receive your IP address when you open a page. This site has no advertising. It counts page views and likes anonymously, and comments you post (your name and text) are stored until I delete them.</p><h2>Email you send</h2><p>If you email me or use the contact form, I use your message only to reply to you and do not share it. Messages sent through the form are also saved in a private Google Sheet that only I can open.</p><h2>Your choices</h2><p>For any privacy question, use the <a href="#contact">contact page</a>.</p>'],
+  terms:['Terms and conditions','<p>Last updated 1 December 2026.</p><h2>Using this site</h2><p>By using Plotlines you agree to these terms. You may read and share links to any post. Please ask before republishing a full post.</p><h2>Content</h2><p>Posts are written by the site owner unless stated otherwise, and who wrote a post remains the owner of it.</p><h2>Not professional advice</h2><p>Posts are general information. They are not legal, surveying or financial advice. Check details with a qualified professional and the relevant land office before you act.</p><h2>No guarantees</h2><p>The site is provided as it is. I try to keep posts accurate but cannot promise they are complete or current.</p><h2>Links and changes</h2><p>Links to other sites are for convenience and I am not responsible for their content. I may update these terms from time to time, and the date above will change when I do.</p><h2>Governing law</h2><p>These terms are governed by the laws of Kenya.</p>']
+  };
+  var p=P[k];
+  app.innerHTML='<article><a href="#home" class="meta">← All posts</a><h1>'+p[0]+'</h1><div class="prose">'+p[1]+'</div></article><div style="height:60px"></div>';
+  document.title=p[0]+' – Plotlines';
+  var cq;if(k==='contact'){cq=mk();document.getElementById('xq').textContent=cq.q}
+  if(k==='contact')document.getElementById('cf').onsubmit=function(e){e.preventDefault();
+    var g=function(id){return document.getElementById(id).value.trim()};
+    if(g('ch'))return;if(g('xa')!==String(cq.a)){toast('The check answer is not right.');return}if(wait()){toast('Please wait 30 seconds between messages.');return}try{localStorage.setItem('lc',Date.now())}catch(x){}
+    var d={name:g('cn'),email:g('ce'),message:g('cm')};
+    if(!SHEET_URL){location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('Message from '+d.name)+'&body='+encodeURIComponent(d.message+'\n\nFrom: '+d.email);return}
+    var btn=e.target.querySelector('button');btn.disabled=true;
+    fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)}).then(function(){toast('Message sent. Thank you!');e.target.reset();btn.disabled=false}).catch(function(){toast('Could not send. Please email me instead.');btn.disabled=false})};
+}
+function route(){
+  var h=location.hash.slice(1);document.title="Plotlines – a blog";window.scrollTo(0,0);
+  if((h==="write"||h==="password"||h.indexOf("edit-")===0)&&!user){location.hash="login";return}
+  if(h==="logout"){sb.auth.signOut().then(function(){user=null;authUI();location.hash="home"});return}
+  if(h==="login")login();
+  else if(h.indexOf("post-")===0)view(h.slice(5));
+  else if(h==="write")editor();
+  else if(h==="password")pwpage();
+  else if(/^(about|projects|glossary|contact|privacy|terms)$/.test(h))page(h);
+  else if(h.indexOf("edit-")===0)editor(h.slice(5));
+  else home();
+}
+window.addEventListener("hashchange",route);
+window.addEventListener("scroll",function(){var h=document.documentElement;document.getElementById("bar").style.width=(h.scrollTop/((h.scrollHeight-h.clientHeight)||1)*100)+"%"});
+app.innerHTML='<div class="empty">Loading…</div>';
+sb.auth.getSession().then(function(r){user=r.data.session?r.data.session.user:null;authUI();return refresh()}).then(route);
+var tb=document.getElementById("theme");
+function isDark(){var r=document.documentElement;return r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme:dark)").matches}
+function sync(){tb.dataset.mode=isDark()?"dark":"light"}
+tb.onclick=function(){document.documentElement.dataset.theme=isDark()?"light":"dark";sync()};
+sync();
+})();
+</script>
+</body>
+</html>
